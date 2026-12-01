@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controlizze – Simulador</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ===== NAVEGAÇÃO ===== -->
+  <header class="topo">
+    <a href="#" class="logo">
+      <img src="./assets/LogoHeader.png" alt="Controlizze" class="logo-img">
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#">Início</a>
+      <a href="#">Planos</a>
+      <a href="#" class="ativo" aria-current="page">Simulador</a>
+      <a href="#">Despesas</a>
+      <a href="#">Resultados</a>
+      <a href="#" class="menu-usuario" aria-label="Minha conta">
+        <svg class="icone-perfil" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== CONTEÚDO ===== -->
+  <div class="layout">
+
+    <main class="principal">
+      <h1>Simule seu <span class="destaque">primeiro salário</span></h1>
+      <p class="subtitulo">Descubra como dividir seu dinheiro sem deixar seus objetivos de lado.</p>
+
+      <!-- Card: valor do salário -->
+      <section class="card" aria-labelledby="titulo-salario">
+        <h2 id="titulo-salario">Quanto você vai receber?</h2>
+        <p class="ajuda">Digite o valor do seu salário líquido.</p>
+        <div class="linha-salario">
+          <label class="sr-only" for="salario">Salário líquido</label>
+          <input type="text" id="salario" inputmode="decimal" placeholder="R$ 0,00" autocomplete="off">
+          <button type="button" id="btn-calcular" class="btn btn-primario">Calcular divisão</button>
+        </div>
+      </section>
+
+      <!-- Card: distribuição -->
+      <section class="card" aria-labelledby="titulo-distribuicao">
+        <h2 id="titulo-distribuicao">Distribua seu salário</h2>
+        <p class="ajuda">Aqui você pode personalizar os percentuais à sua realidade.</p>
+
+        <div class="categorias-lista">
+          <div class="categoria" data-id="necessidades" data-cor="#f43f5e" data-pct="50">
+            <span class="cat-icone" aria-hidden="true">🛒</span>
+            <div class="cat-texto">
+              <strong>Necessidades</strong>
+              <small>Aluguel, alimentação, transporte, contas, etc.</small>
+            </div>
+            <output class="cat-valor">R$ 0,00</output>
+            <select class="cat-select" aria-label="Percentual de Necessidades"></select>
+            <input type="range" class="cat-range" min="0" max="100" step="5" value="50" aria-label="Barra de Necessidades">
+            <span class="cat-pct">50%</span>
+          </div>
+
+          <div class="categoria" data-id="lazer" data-cor="#22d3ee" data-pct="15">
+            <span class="cat-icone" aria-hidden="true">🎵</span>
+            <div class="cat-texto">
+              <strong>Lazer</strong>
+              <small>Entretenimento, hobbies, saídas, etc.</small>
+            </div>
+            <output class="cat-valor">R$ 0,00</output>
+            <select class="cat-select" aria-label="Percentual de Lazer"></select>
+            <input type="range" class="cat-range" min="0" max="100" step="5" value="15" aria-label="Barra de Lazer">
+            <span class="cat-pct">15%</span>
+          </div>
+
+          <div class="categoria" data-id="objetivos" data-cor="#2dd4bf" data-pct="20">
+            <span class="cat-icone" aria-hidden="true">🎯</span>
+            <div class="cat-texto">
+              <strong>Objetivos</strong>
+              <small>Viagens, cursos, projetos, etc.</small>
+            </div>
+            <output class="cat-valor">R$ 0,00</output>
+            <select class="cat-select" aria-label="Percentual de Objetivos"></select>
+            <input type="range" class="cat-range" min="0" max="100" step="5" value="20" aria-label="Barra de Objetivos">
+            <span class="cat-pct">20%</span>
+          </div>
+
+          <div class="categoria" data-id="reserva" data-cor="#facc15" data-pct="15">
+            <span class="cat-icone" aria-hidden="true">🛡️</span>
+            <div class="cat-texto">
+              <strong>Reserva</strong>
+              <small>Emergências e imprevistos.</small>
+            </div>
+            <output class="cat-valor">R$ 0,00</output>
+            <select class="cat-select" aria-label="Percentual de Reserva"></select>
+            <input type="range" class="cat-range" min="0" max="100" step="5" value="15" aria-label="Barra de Reserva">
+            <span class="cat-pct">15%</span>
+          </div>
+        </div>
+
+        <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+        <div class="acoes">
+          <button type="button" id="btn-salvar" class="btn btn-primario">Salvar simulação</button>
+          <button type="button" id="btn-reset" class="btn btn-secundario">↻ Recomeçar valores</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== PAINEL DA DIREITA ===== -->
+    <aside class="lateral" aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo" class="lateral-titulo">Resumo da simulação</h2>
+
+      <div class="saldo" id="saldo-box">
+        <small>Saldo restante</small>
+        <strong id="saldo">R$ 0,00</strong>
+      </div>
+
+      <div class="donut-area">
+        <div class="donut" id="donut" role="img" aria-label="Gráfico da divisão do salário">
+          <div class="donut-centro">
+            <strong id="donut-total">R$ 0,00</strong>
+            <small>distribuídos</small>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legenda">
+        <li>
+          <span class="ponto" style="background:#f43f5e"></span>
+          <span>Necessidades</span>
+          <b id="leg-necessidades">R$ 0,00</b>
+        </li>
+        <li>
+          <span class="ponto" style="background:#22d3ee"></span>
+          <span>Lazer</span>
+          <b id="leg-lazer">R$ 0,00</b>
+        </li>
+        <li>
+          <span class="ponto" style="background:#2dd4bf"></span>
+          <span>Objetivos</span>
+          <b id="leg-objetivos">R$ 0,00</b>
+        </li>
+        <li>
+          <span class="ponto" style="background:#facc15"></span>
+          <span>Reserva</span>
+          <b id="leg-reserva">R$ 0,00</b>
+        </li>
+      </ul>
+
+      <div class="dica">
+        <strong>💡 Dica do dia</strong>
+        <p>Tente guardar uma parte do salário antes de começar a gastar.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <a href="#" class="logo">
+        <img src="./assets/LogoFooter.png" alt="Controlizze" class="logo-img rodape-logo">
+      </a>
+      <div class="redes">
+        <a href="#" aria-label="E-mail">
+          <img src="./assets/Icon-Email.svg" alt="" class="icone-rede">
+        </a>
+        <a href="#" aria-label="Discord">
+          <img src="./assets/Icon-Discord.svg" alt="" class="icone-rede">
+        </a>
+        <a href="#" aria-label="GitHub">
+          <img src="./assets/Icon-Github.svg" alt="" class="icone-rede">
+        </a>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 Controlizze.</span>
+      <nav aria-label="Links legais">
+        <a href="./PoliticadePrivacidade.html">Política de Privacidade</a>
+        <a href="./TermosdeUso.html">Termos de Uso</a>
+        <a href="./LGPD.html">LGPD</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
